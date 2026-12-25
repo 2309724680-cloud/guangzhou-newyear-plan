@@ -39,7 +39,18 @@
   .games{grid-template-columns:1fr;gap:14px}.game{border-radius:17px}.game img{aspect-ratio:auto;height:auto;min-height:0;object-fit:contain;background:#f7f1fa}.game-body{padding:15px}.game-body h3{font-size:18px}.game-body p{font-size:13px}.game-foot{padding:0 15px 15px}
   .lightbox{padding:10px}.lightbox img{max-width:100%;max-height:84vh}
   .footer{padding:24px 0 36px}.footer-box{padding:20px;border-radius:18px}
-}</style>
+}
+/* City background with readable content panels on every screen size. */
+body{background:#09182b;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(6,16,31,.12),rgba(6,16,31,.34)),url("assets/heart-city-background.png") center top/cover no-repeat}
+.hero-copy{background:linear-gradient(135deg,rgba(25,18,43,.8),rgba(74,30,64,.66));backdrop-filter:blur(2px)}
+.section>.wrap{padding:24px;border-radius:26px;background:rgba(255,250,247,.95);box-shadow:0 14px 40px rgba(0,0,0,.14)}
+@media(max-width:768px){
+ body::before{background-position:center top}
+ .section>.wrap{padding:16px 12px;border-radius:20px}
+ .hero-copy{background:linear-gradient(135deg,rgba(25,18,43,.75),rgba(74,30,64,.6))}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><div class="brand"><div class="brand-dot" role="img" aria-label="爱心"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11Z"/></svg></div><div>六人跨年计划</div></div><nav class="navlinks"><a href="#schedule">时间线</a><a href="#camp">临江露营</a><a href="#games">桌游局</a><a href="#check">清单</a></nav></div></header>
