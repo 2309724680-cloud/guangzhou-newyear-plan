@@ -40,22 +40,43 @@
   .lightbox{padding:10px}.lightbox img{max-width:100%;max-height:84vh}
   .footer{padding:24px 0 36px}.footer-box{padding:20px;border-radius:18px}
 }
-/* City background with readable content panels on every screen size. */
-body{background:#09182b;position:relative;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(6,16,31,.12),rgba(6,16,31,.34)),url("assets/heart-city-background.png") center top/cover no-repeat}
-.hero-copy{background:linear-gradient(135deg,rgba(25,18,43,.8),rgba(74,30,64,.66));backdrop-filter:blur(2px)}
-.section>.wrap{padding:24px;border-radius:26px;background:rgba(255,250,247,.95);box-shadow:0 14px 40px rgba(0,0,0,.14)}
+/* Cream and blush layout with an uncropped night-scene cover. */
+:root{--ink:#442c39;--muted:#806b75;--paper:#fffaf5;--line:#f0e0df;--plum:#873d59;--plum2:#ad657b;--rose:#db94a2;--shadow:0 14px 40px rgba(125,67,84,.08)}
+body{background:radial-gradient(ellipse at 100% 0%,#ffe4eb 0%,transparent 38%),linear-gradient(180deg,#fff9f2,#fff1f3 55%,#fffaf5);color:var(--ink)}
+.topbar{background:rgba(255,250,247,.94);border-bottom-color:#f1dfe3}
+.brand-dot{background:linear-gradient(135deg,#a34c70,#e6a2ac)}
+.hero{padding-top:28px}
+.hero-grid{grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:linear-gradient(135deg,#fffdf8,#ffe9ee);border:1px solid #f3dce2;border-radius:30px;box-shadow:var(--shadow);align-items:center;overflow:hidden}
+.hero-copy{background:transparent;color:var(--ink);box-shadow:none;min-height:0;padding:28px;border-radius:0;backdrop-filter:none}
+.hero-copy:after{display:none}
+.eyebrow{color:var(--plum);background:#fff8f6;border-color:#ecd1d9;font-weight:600}
+.hero h1{font-size:clamp(36px,4.3vw,58px);line-height:1.2;letter-spacing:-.04em;margin:22px 0 16px;color:#78374f}
+.hero p{color:var(--muted);font-size:15px;line-height:1.9}
+.hero-meta{margin-top:22px;gap:8px}
+.pill.light{background:#fffaf8;color:#8a4a60;border:1px solid #efd9df}.pill.gold{background:#fae9c6;color:#805c34}
+.hero-art{min-height:0;background:#fffaf8;border:1px solid #f0dde1;border-radius:20px;box-shadow:0 8px 24px rgba(95,42,66,.08);overflow:hidden}
+.hero-art img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;opacity:1;display:block;background:#0b192c}
+.hero-art:after{display:none}
+.hero-art-caption{position:static;padding:14px 18px;color:#78374f}
+.hero-art-caption strong{font-size:18px}.hero-art-caption span{color:var(--muted);font-size:12px}
+.section{padding:26px 0}.section>.wrap{padding:0;background:transparent;box-shadow:none;border-radius:0}
+.stat,.event,.card,.game{box-shadow:0 7px 24px rgba(125,67,84,.045);border-color:#f0e0df}
+.stat b{color:var(--plum)}.tag,.owner,.game-foot button{background:#fbeef2}.mini-label{color:#aa617b}
+.footer-box{background:linear-gradient(120deg,#783d57,#a26078)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1;margin:0}.hero-copy{padding:20px 24px 24px}.hero h1{font-size:44px}}
 @media(max-width:768px){
- body::before{background-position:center top}
- .section>.wrap{padding:16px 12px;border-radius:20px}
- .hero-copy{background:linear-gradient(135deg,rgba(25,18,43,.75),rgba(74,30,64,.6))}
+ .hero{padding:16px 0 12px}.hero-grid{gap:0;padding:10px;border-radius:24px}
+ .hero-art{border-radius:16px}.hero-art-caption{padding:11px 14px}.hero-art-caption strong{font-size:16px}.hero-art-caption span{font-size:11px}
+ .hero-copy{padding:21px 10px 14px}.eyebrow{font-size:11px;padding:6px 10px}.hero h1{font-size:36px;margin:17px 0 12px}.hero p{font-size:14px;line-height:1.85}
+ .hero-meta{margin-top:18px;gap:7px}.pill{font-size:11px;padding:7px 9px}
+ .section{padding:22px 0}.section-title{font-size:24px}.stat{background:rgba(255,255,255,.92)}
 }
 </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><div class="brand"><div class="brand-dot" role="img" aria-label="爱心"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11Z"/></svg></div><div>六人跨年计划</div></div><nav class="navlinks"><a href="#schedule">时间线</a><a href="#camp">临江露营</a><a href="#games">桌游局</a><a href="#check">清单</a></nav></div></header>
 <main>
-<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="eyebrow">✦ 2026.12.31 — 2027.01.01 · 广州</span><h1>一起把新年<br>过成一场小旅行</h1><p>六个人，两天一夜的城市跨年。珠江灯光、江边露营、桌游和 KTV，按这份计划走，现场只需要保持好心情。</p><div class="hero-meta"><span class="pill light">👥 6 人同行</span><span class="pill light">📍 广州塔 · 临江带状公园</span><span class="pill gold">🎉 跨年倒数进行中</span></div></div><div class="hero-art"><img src="assets/tower-night.jpg" alt="广州塔跨年夜景"/><div class="hero-art-caption"><strong>广州塔 × 珠江沿岸夜景</strong><span>亮灯与人流安排以官方当天公告为准</span></div></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="eyebrow">✦ 2026.12.31 — 2027.01.01 · 广州</span><h1>一起把新年<br>过成一场小旅行</h1><p>六个人，两天一夜的城市跨年。珠江灯光、江边露营、桌游和 KTV，按这份计划走，现场只需要保持好心情。</p><div class="hero-meta"><span class="pill light">👥 6 人同行</span><span class="pill light">📍 广州塔 · 临江带状公园</span><span class="pill gold">🎉 跨年倒数进行中</span></div></div><div class="hero-art"><img src="assets/heart-city-background.png" alt="粉色爱心与城市夜景封面" width="700" height="400" fetchpriority="high"/><div class="hero-art-caption"><strong>把新年的第一份快乐，留给我们</strong><span>六人同行 · 两天一夜 · 一起迎接 2027</span></div></div></div></section>
 <section class="section"><div class="wrap"><div class="stats"><div class="stat"><b>2 天</b><span>下班后开始 · 元旦结束</span></div><div class="stat"><b>6 人</b><span>一车 / 多车均可，提前确认</span></div><div class="stat"><b>4 款</b><span>桌游候选，现场投票取舍</span></div><div class="stat"><b>3 站</b><span>广州塔 · 临江公园 · KTV</span></div></div></div></section>
 <section class="section" id="schedule"><div class="wrap"><div class="section-head"><div><div class="mini-label">DAY 01 · THU</div><h2 class="section-title">12 月 31 日｜下班后到零点</h2><p class="section-sub">先吃饭，再沿江走走，把倒数留给广州塔附近的夜景。</p></div><span class="tag">跨年夜</span></div><div class="timeline"><div class="time-row"><div class="time">18:00<small>建议时间</small></div><div class="event"><div class="event-top"><div><h3>集合 · 广州塔附近</h3><p>下班后直接前往，先在群里报平安，确认 6 人到齐。</p></div><span class="tag">集合</span></div><ul><li>建议提前 10–15 分钟到，避开商圈临时管控。</li><li>统一佩戴好容易识别的小物或亮色配件。</li></ul></div></div><div class="time-row"><div class="time">18:30<small>晚餐</small></div><div class="event"><div class="event-top"><div><h3>广州塔周边晚餐</h3><p>选择可快速入座、出餐稳定的餐厅，控制用餐时长。</p></div><span class="tag">补充能量</span></div><div class="route"><span>到店</span><b class="arrow">→</b><span>用餐 60–75 分钟</span><b class="arrow">→</b><span>结账集合</span></div></div></div><div class="time-row"><div class="time">20:00<small>夜游</small></div><div class="event"><div class="event-top"><div><h3>花城广场 · 珠江沿岸散步</h3><p>边走边拍照，找到视野开阔、方便撤离的人流边缘位置。</p></div><span class="tag">拍照</span></div><ul><li>以现场安保和人流引导为准，不强行穿越封控区域。</li><li>提前约定“走散集合点”，手机电量尽量保持在 50% 以上。</li></ul></div></div><div class="time-row"><div class="time">23:40<small>倒数前</small></div><div class="event"><div class="event-top"><div><h3>找好站位 · 准备倒数</h3><p>提前停止大范围移动，打开相机或录音，留住零点瞬间。</p></div><span class="tag">仪式感</span></div></div></div><div class="time-row"><div class="time">00:00<small>2027</small></div><div class="event"><div class="event-top"><div><h3>新年快乐 · 合影留念</h3><p>完成六人合照，随后按人流情况决定继续散步或返回休息。</p></div><span class="tag">倒数完成</span></div></div></div></div></div></section>
 <section class="section" id="camp"><div class="wrap"><div class="section-head"><div><div class="mini-label">DAY 02 · FRI</div><h2 class="section-title">1 月 1 日｜临江露营日</h2><p class="section-sub">设备已由熟人准备，大家把精力留给食物、游戏和江边风景。</p></div><span class="tag">元旦</span></div><div class="two-col"><div class="card"><h3>当天流程</h3><p>按“到达—搭桌—午饭—游戏—收拾—KTV”推进，保持轻松的节奏。</p><div class="checklist"><label class="check"><input type="checkbox"/> 09:30 集合出发，确认 6 人和物资</label><label class="check"><input type="checkbox"/> 10:30 抵达临江带状公园，联系熟人接应</label><label class="check"><input type="checkbox"/> 11:00 摆放桌椅、遮阳/防风装备，拍一张合照</label><label class="check"><input type="checkbox"/> 12:00 小象超市外卖送达，开吃</label><label class="check"><input type="checkbox"/> 13:30 桌游轮换，按现场投票决定顺序</label><label class="check"><input type="checkbox"/> 16:30 收拾场地，垃圾分类带走</label><label class="check"><input type="checkbox"/> 18:00 晚餐 / 前往 KTV</label></div></div><div class="card map-card"><img src="assets/map.jpg" alt="临江带状公园地图"/><div class="map-copy"><h3>临江带状公园</h3><p>以地图截图圈定区域为参考，出发前在群里补充最终集合点和熟人联系电话。</p><div class="route"><span>地铁 / 打车</span><b class="arrow">→</b><span>临江带状公园</span><b class="arrow">→</b><span>晚间 KTV</span></div></div></div></div><div class="card" style="margin-top:18px"><h3>六人分工建议</h3><p>角色可在群里直接认领，现场临时调整也可以。</p><div class="owners"><div class="owner"><b>联络 1 人</b><span>对接熟人、确认进场</span></div><div class="owner"><b>外卖 1 人</b><span>12:00 前后下单、取餐</span></div><div class="owner"><b>饮品 1 人</b><span>水、纸巾、垃圾袋</span></div><div class="owner"><b>游戏 1 人</b><span>带齐桌游、主持轮换</span></div><div class="owner"><b>影像 1 人</b><span>负责合照和短视频</span></div><div class="owner"><b>收尾 1 人</b><span>检查遗留物、垃圾带走</span></div></div></div></div></section>
